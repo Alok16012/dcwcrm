@@ -28,11 +28,14 @@ export async function proxy(request: NextRequest) {
   const isWalkinRoute = pathname === '/walkin'
   // Public associate registration link shared on WhatsApp
   const isJoinRoute   = pathname === '/join'
+  // Privacy policy — linked from the Play Store listing, so it must open
+  // without a login.
+  const isPrivacyRoute = pathname === '/privacy'
   // PWA install assets. These were being redirected to /login, so "Add to Home
   // Screen" never picked up the app name or icons.
   const isPwaAsset    = pathname === '/manifest.webmanifest' || pathname === '/sw.js'
 
-  if (isApiRoute || isPublicLink || isPwaAsset || isWalkinRoute || isJoinRoute) return response
+  if (isApiRoute || isPublicLink || isPwaAsset || isWalkinRoute || isJoinRoute || isPrivacyRoute) return response
 
   // getUser() on this client verifies the session locally (lib/supabase/local-auth.ts).
   const supabase = verifySessionLocally(createServerClient(

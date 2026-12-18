@@ -83,10 +83,12 @@ export function ChristmasBackdrop({ name = 'Friend' }: { name?: string }) {
               ✕
             </button>
 
-            <div className="christmas-wish-art">
-              <div className="christmas-wish-sleigh">🎅🏻 🛷 🦌</div>
-              <div className="text-5xl mt-3">🎁 ❄️ 🎄</div>
-            </div>
+           <div className="christmas-wish-art">
+  <img
+    src="/christmas-santa-sleigh-scene.webp"
+    alt="Santa Claus flying in a sleigh with reindeer"
+  />
+</div> 
 
             <h2>Merry Christmas!</h2>
             <h3>Dear {name},</h3>
@@ -247,12 +249,20 @@ export function ChristmasBackdrop({ name = 'Friend' }: { name?: string }) {
         }
 
         .christmas-wish-art {
-          margin: -25px -22px 20px;
-          padding: 42px 10px 25px;
-          background:
-            linear-gradient(rgba(4, 35, 75, .35), rgba(4, 35, 75, .12)),
-            url("${IMAGE_URL}") center / cover;
-        }
+  margin: -25px -22px 20px;
+  overflow: hidden;
+  background: #08284b;
+  border-radius: 24px 24px 0 0;
+}
+
+.christmas-wish-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
 
         .christmas-wish-sleigh {
           font-size: 43px;

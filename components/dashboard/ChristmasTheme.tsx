@@ -1,10 +1,12 @@
-
 'use client'
 
-const snowflakes = Array.from({ length: 35 }, (_, i) => ({
+const IMAGE_URL =
+  'https://jeljuaozcpkjuevezvbu.supabase.co/storage/v1/object/public/student-documents/greetings/1797586655011-tnz8pr.png'
+
+const snowflakes = Array.from({ length: 45 }, (_, i) => ({
   left: `${(i * 37 + 11) % 100}%`,
   delay: `${(i * 0.47) % 9}s`,
-  duration: `${7 + (i % 8)}s`,
+  duration: `${8 + (i % 8)}s`,
   size: `${3 + (i % 4)}px`,
 }))
 
@@ -12,46 +14,25 @@ export function ChristmasBackdrop() {
   return (
     <>
       <div className="christmas-backdrop absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Winter sky */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#b9d9f7] via-[#e8f3ff] to-[#ffffff]" />
-
-        {/* Soft winter glow */}
-        <div className="absolute inset-0"
+        {/* Full dashboard Christmas background */}
+        <div
+          className="absolute inset-0"
           style={{
-            background: 'radial-gradient(ellipse at 50% 12%, rgba(255,255,255,.95), transparent 65%)'
+            backgroundImage: `url("${IMAGE_URL}")`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center center',
+            backgroundRepeat: 'no-repeat',
           }}
         />
 
-        {/* Christmas decorations */}
-        <div className="absolute top-3 left-3 md:left-10 text-5xl md:text-7xl opacity-80">
-          🎄
-        </div>
-
-        <div className="absolute top-3 right-3 md:right-10 text-5xl md:text-7xl opacity-80">
-          🎄
-        </div>
-
-        {/* Main Christmas heading */}
-        <div className="absolute top-16 md:top-20 inset-x-0 text-center px-3">
-          <div className="text-3xl md:text-6xl font-serif font-bold tracking-wide text-[#16447c] drop-shadow-sm">
+        {/* Merry Christmas heading */}
+        <div className="absolute top-5 md:top-6 inset-x-0 text-center px-3">
+          <h1 className="text-3xl md:text-5xl font-serif font-bold text-white drop-shadow-[0_3px_6px_rgba(0,0,0,0.75)]">
             Merry Christmas
-          </div>
-          <div className="mt-3 text-sm md:text-lg font-medium text-[#365d85]">
-            ✨ May your days be filled with joy, warmth and success ✨
-          </div>
-          <div className="mt-4 text-4xl md:text-6xl">
-            🎅🏻 🎁 🦌 🎁
-          </div>
-        </div>
-
-        {/* Snow covered ground */}
-        <div className="absolute bottom-0 inset-x-0 h-28 md:h-44 bg-gradient-to-t from-white via-white/90 to-transparent" />
-
-        <div className="absolute bottom-3 left-5 text-4xl md:text-6xl">
-          🎁
-        </div>
-        <div className="absolute bottom-5 right-5 text-4xl md:text-6xl">
-          🛷
+          </h1>
+          <p className="mt-2 text-sm md:text-lg font-medium text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.8)]">
+            Wishing you joy, happiness and success!
+          </p>
         </div>
 
         {/* Falling snow */}
@@ -71,8 +52,12 @@ export function ChristmasBackdrop() {
       </div>
 
       <style jsx global>{`
+        .christmas-backdrop {
+          z-index: 0;
+        }
+
         .christmas-dashboard {
-          background: #eaf4ff;
+          background: #dceeff;
         }
 
         .christmas-dashboard > :not(.christmas-backdrop) {
@@ -80,15 +65,9 @@ export function ChristmasBackdrop() {
           z-index: 1;
         }
 
-        .christmas-backdrop {
-          z-index: 0;
-        }
-
         .christmas-snow {
           opacity: 0.85;
-          animation-name: christmas-fall;
-          animation-timing-function: linear;
-          animation-iteration-count: infinite;
+          animation: christmas-fall linear infinite;
         }
 
         @keyframes christmas-fall {

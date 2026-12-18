@@ -184,10 +184,8 @@ const isChristmasPeriod =
     // wash reaches the bottom and the diya has empty space to sit in.
     // During Chhath the wrapper undoes the layout's padding so the festival
     // scene runs edge to edge, then pads the cards back in.
-    <div className={`space-y-4 relative isolate christmas-dashboard ${festive ? '-mx-4 -mt-1 px-4 pb-6 md:-mx-6 md:-mt-6 md:px-6 md:pt-28 md:pb-40 md:min-h-[calc(100vh-7rem)]' : ''}`}>
-      {new Date().getMonth() === 11 &&
-  new Date().getDate() >= 18 &&
-  new Date().getDate() <= 26 && <ChristmasBackdrop />}
+<div className={`space-y-4 relative isolate christmas-dashboard ${festive ? '-mx-4 -mt-1 px-4 pb-6 md:-mx-6 md:-mt-6 md:px-6 md:pt-28 md:pb-40 md:min-h-[calc(100vh-7rem)]' : ''} ${isChristmasPeriod ? 'pt-24 md:pt-28 pb-6 min-h-[calc(100vh-7rem)]' : ''}`}>
+   {isChristmasPeriod && <ChristmasBackdrop />}
       {festive && (
         <>
           <ChhathStyles />

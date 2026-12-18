@@ -8,6 +8,7 @@ import { StatCard } from '@/components/shared/StatCard'
 import { MobileHome } from '@/components/dashboard/MobileHome'
 import type { UserRole } from '@/types/app.types'
 
+
 // Browser-only: it reads the date and localStorage to decide whether to play
 import { ChhathBackdrop, ChhathPetals, ChhathStyles } from '@/components/dashboard/ChhathTheme'
 import { ChhathBand, ChhathBandMobile, ChhathBandStyles, ChhathGhat } from '@/components/dashboard/ChhathBand'
@@ -19,7 +20,7 @@ import {
   Phone, MessageCircle, FileText, ArrowRight, Calendar, Building2, Video,
 } from 'lucide-react'
 import { GreetingBanner } from '@/components/shared/GreetingBanner'
-
+import { ChristmasBackdrop } from '@/components/dashboard/ChristmasTheme'
 interface FollowupLead {
   id: string
   full_name: string
@@ -178,7 +179,8 @@ export default function DashboardClient({
     // wash reaches the bottom and the diya has empty space to sit in.
     // During Chhath the wrapper undoes the layout's padding so the festival
     // scene runs edge to edge, then pads the cards back in.
-    <div className={`space-y-4 ${festive ? 'relative isolate -mx-4 -mt-1 px-4 pb-6 md:-mx-6 md:-mt-6 md:px-6 md:pt-28 md:pb-40 md:min-h-[calc(100vh-7rem)]' : ''}`}>
+    <div className={`space-y-4 relative isolate christmas-dashboard ${festive ? '-mx-4 -mt-1 px-4 pb-6 md:-mx-6 md:-mt-6 md:px-6 md:pt-28 md:pb-40 md:min-h-[calc(100vh-7rem)]' : ''}`}>
+      <ChristmasBackdrop />
       {festive && (
         <>
           <ChhathStyles />

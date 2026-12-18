@@ -1,3 +1,4 @@
+
 'use client'
 
 const IMAGE_URL =
@@ -14,19 +15,17 @@ export function ChristmasBackdrop() {
   return (
     <>
       <div className="christmas-backdrop absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Full dashboard Christmas background */}
+
+        {/* Original Christmas artwork */}
         <div
-          className="absolute inset-0"
+          className="christmas-art absolute inset-0"
           style={{
             backgroundImage: `url("${IMAGE_URL}")`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center center',
-            backgroundRepeat: 'no-repeat',
           }}
         />
 
-        {/* Merry Christmas heading */}
-        <div className="absolute top-5 md:top-6 inset-x-0 text-center px-3">
+        {/* Christmas heading */}
+        <div className="christmas-heading absolute inset-x-0 text-center px-3">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white drop-shadow-[0_3px_6px_rgba(0,0,0,0.75)]">
             Merry Christmas
           </h1>
@@ -52,17 +51,51 @@ export function ChristmasBackdrop() {
       </div>
 
       <style jsx global>{`
-        .christmas-backdrop {
-          z-index: 0;
+        .christmas-dashboard {
+          background: #dceeff;
         }
 
-        .christmas-dashboard {
+        .christmas-backdrop {
+          z-index: 0;
           background: #dceeff;
         }
 
         .christmas-dashboard > :not(.christmas-backdrop) {
           position: relative;
           z-index: 1;
+        }
+
+        /* Desktop artwork */
+        .christmas-art {
+          background-size: cover;
+          background-position: center center;
+          background-repeat: no-repeat;
+        }
+
+        .christmas-heading {
+          top: 20px;
+        }
+
+        /* Mobile artwork: preserve the complete original image */
+        @media (max-width: 767px) {
+          .christmas-art {
+            background-size: 100% auto;
+            background-position: center top;
+            background-repeat: no-repeat;
+          }
+
+          .christmas-heading {
+            top: 14px;
+          }
+
+          .christmas-heading h1 {
+            font-size: 26px;
+          }
+
+          .christmas-heading p {
+            font-size: 12px;
+            margin-top: 5px;
+          }
         }
 
         .christmas-snow {

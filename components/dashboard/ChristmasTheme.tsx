@@ -113,7 +113,8 @@ export function ChristmasBackdrop({ name = 'Friend' }: { name?: string }) {
           z-index: 0;
         }
 
-        .christmas-dashboard > :not(.christmas-backdrop):not(.christmas-snow-layer) {
+        .christmas-dashboard > :not(.christmas-backdrop):not(.christmas-snow-layer):not(.christmas-wish-button):not(.christmas-wish-overlay)
+        {
           position: relative;
           z-index: 1;
         }

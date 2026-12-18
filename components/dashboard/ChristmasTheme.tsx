@@ -119,20 +119,14 @@ export function ChristmasBackdrop({ name = 'Friend' }: { name?: string }) {
           z-index: 1;
         }
 
-        .christmas-snow-layer {
-          display: none;
-        }
-
-        @media (max-width: 767px) {
-          .christmas-dashboard > .christmas-snow-layer {
-            display: block;
-            position: absolute;
-            inset: 0;
-            z-index: 20;
-            pointer-events: none;
-            overflow: hidden;
-          }
-        }
+        .christmas-dashboard > .christmas-snow-layer {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
 
         .christmas-art {
           background-size: cover;

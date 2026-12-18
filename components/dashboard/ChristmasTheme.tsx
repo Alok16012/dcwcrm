@@ -133,12 +133,6 @@ animation-iteration-count: infinite;
             opacity: 0;
           }
         }
-
-        @media (prefers-reduced-motion: reduce) {
-          .christmas-snow {
-            animation: none;
-          }
-        }
       `}</style>
     </>
   )

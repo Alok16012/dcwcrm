@@ -57,7 +57,27 @@ export function ChristmasBackdrop() {
 
         .christmas-backdrop {
           z-index: 0;
-          background: #dceeff;
+         background:
+    radial-gradient(
+      ellipse at 12% 90%,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.55) 12%,
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 88% 80%,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.5) 14%,
+      transparent 34%
+    ),
+    linear-gradient(
+      180deg,
+      #dceeff 0%,
+      #eaf5ff 50%,
+      #f7fbff 100%
+    );
+} 
+         
         }
 
         .christmas-dashboard > :not(.christmas-backdrop) {

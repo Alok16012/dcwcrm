@@ -34,22 +34,24 @@ export function ChristmasBackdrop() {
           </p>
         </div>
 
-        {/* Falling snow */}
-        {snowflakes.map((flake, i) => (
-          <span
-            key={i}
-            className="christmas-snow absolute top-[-15px] rounded-full bg-white shadow-sm"
-            style={{
-              left: flake.left,
-              width: flake.size,
-              height: flake.size,
-              animationDelay: flake.delay,
-              animationDuration: flake.duration,
-            }}
-          />
-        ))}
+        
       </div>
-
+{/* Mobile snowfall above dashboard */}
+<div className="christmas-snow-layer" aria-hidden="true">
+  {snowflakes.map((flake, i) => (
+    <span
+      key={i}
+      className="christmas-snow absolute top-[-15px] rounded-full bg-white shadow-sm"
+      style={{
+        left: flake.left,
+        width: flake.size,
+        height: flake.size,
+        animationDelay: flake.delay,
+        animationDuration: flake.duration,
+      }}
+    />
+  ))}
+</div>
       <style jsx global>{`
         .christmas-dashboard {
           background: #dceeff;
@@ -59,10 +61,25 @@ export function ChristmasBackdrop() {
           z-index: 0;
 }
 
-        .christmas-dashboard > :not(.christmas-backdrop) {
-          position: relative;
-          z-index: 1;
-        }
+        .christmas-dashboard > :not(.christmas-backdrop):not(.christmas-snow-layer) {
+  position: relative;
+  z-index: 1;
+}
+
+.christmas-snow-layer {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .christmas-dashboard > .christmas-snow-layer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    overflow: hidden;
+  }
+}
 
         /* Desktop artwork */
         .christmas-art {
@@ -99,8 +116,10 @@ export function ChristmasBackdrop() {
 
         .christmas-snow {
           opacity: 0.85;
-          animation: christmas-fall linear infinite;
-        }
+animation-name: christmas-fall;
+animation-timing-function: linear;
+animation-iteration-count: infinite;
+}
 
         @keyframes christmas-fall {
           0% {

@@ -92,7 +92,7 @@ export function GreetingBanner({ audience, className = '' }: { audience: Greetin
   }
 
   return (
-    <div className={`greeting-in relative mx-auto w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-lg shadow-orange-200/50 ring-1 ring-amber-200/70 ${className}`}>
+<div className={`greeting-in relative w-full max-w-none mx-0 overflow-hidden rounded-2xl bg-white shadow-lg shadow-orange-200/50 ring-1 ring-amber-200/70 ${className}`}>
       {banner.Scene ? <banner.Scene /> : (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded image of any size */}

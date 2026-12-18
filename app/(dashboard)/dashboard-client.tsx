@@ -170,6 +170,11 @@ export default function DashboardClient({
 
   const totalInterested = interestedStats.reduce((s, r) => s + r.interested_total, 0)
   const monthInterested = interestedStats.reduce((s, r) => s + r.interested_month, 0)
+  const istDate = new Date(Date.now() + 5.5 * 60 * 60 * 1000)
+const isChristmasPeriod =
+  istDate.getUTCMonth() === 11 &&
+  istDate.getUTCDate() >= 18 &&
+  istDate.getUTCDate() <= 26
 
   return (
     // During the festival the wrapper stretches to the edges of the content
@@ -195,7 +200,7 @@ export default function DashboardClient({
           <ChhathCelebration name={userName} />
         </>
       )}
-      <GreetingBanner audience="staff" />
+      {!isChristmasPeriod && <GreetingBanner audience="staff" />}
       <MobileHome
         name={userName} role={role} moduleRights={moduleRights} isLead={isLead}
         newToday={newToday} followupsToday={followupsToday.length} todayAppointments={todayAppointments}

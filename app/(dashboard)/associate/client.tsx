@@ -191,7 +191,7 @@ const isChristmasPeriod =
 
   return (
     <ChhathWrap on={isChhath()} name={associate?.name} className="-mx-4 -mt-1 px-4 md:-mx-6 md:-mt-6 md:px-6" heroClassName="-mx-4 md:-mx-6">
-<div className={`space-y-5 max-w-5xl relative isolate christmas-dashboard ${isChristmasPeriod ? 'pt-[56.25vw] md:pt-28 pb-6 min-h-[calc(100vh-7rem)]' : ''}`}>
+      <div className={`space-y-5 relative isolate w-full ${isChristmasPeriod ? 'max-w-none christmas-dashboard pt-[56.25vw] md:pt-28 pb-6 min-h-[calc(100vh-7rem)]' : 'max-w-5xl'}`}>
  {isChristmasPeriod && <ChristmasBackdrop name={associate.name} />} 
   {!isChristmasPeriod && <GreetingBanner audience="associate" />}
 

@@ -175,11 +175,16 @@ export function AttendancePunchClient({ date: initialDate, employees }: Props) {
           </thead>
           <tbody>
             {rows.map(row => {
-              const hours  = calcHours(row.punch_in, row.punch_out)
-              const status = (row.punch_in && row.punch_out)
-                ? calcStatus(row.punch_in, row.punch_out)
-                : (row.status ?? 'absent')
-              const badge  = STATUS_BADGE[status]
+             const hours = calcHours(row.punch_in, row.punch_out)
+
+const status = (row.punch_in && row.punch_out)
+  ? calcStatus(row.punch_in, row.punch_out)
+  : (row.status ?? 'absent')
+
+const badge = STATUS_BADGE[status] ?? {
+  label: 'Unknown',
+  cls: 'bg-gray-100 text-gray-700 border-0',
+}
 
               return (
                 <tr key={row.employee_id} className="border-b hover:bg-gray-50">

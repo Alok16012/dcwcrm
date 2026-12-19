@@ -85,7 +85,7 @@ export function ChristmasBackdrop({ name = 'Friend' }: { name?: string }) {
 
            <div className="christmas-wish-art">
   <img
-   src="https://crmrahul.vercel.app/crm/christmas-santa-sleigh-scene.webp"
+   src="https://jeljuaozcpkjuevezvbu.supabase.co/storage/v1/object/public/student-documents/greetings/1797670836035-meqvt7.webp"
     alt="Santa Claus flying in a sleigh with reindeer"
   />
 </div> 

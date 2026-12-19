@@ -2,6 +2,7 @@
 'use client'
 
 import { useState } from 'react'
+import { withBase } from '@/lib/base-path'
 
 const IMAGE_URL =
   'https://jeljuaozcpkjuevezvbu.supabase.co/storage/v1/object/public/student-documents/greetings/1797586655011-tnz8pr.png'
@@ -85,7 +86,7 @@ export function ChristmasBackdrop({ name = 'Friend' }: { name?: string }) {
 
            <div className="christmas-wish-art">
   <img
-    src="/christmas-santa-sleigh-scene.webp"
+   src={withBase('/christmas-santa-sleigh-scene.webp')}
     alt="Santa Claus flying in a sleigh with reindeer"
   />
 </div> 

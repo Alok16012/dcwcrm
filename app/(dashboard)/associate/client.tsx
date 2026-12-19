@@ -14,6 +14,7 @@ import Link from '@/components/shared/AppLink'
 import { toast } from 'sonner'
 import { STUDENT_LIFECYCLE, getLifecycleStage, lifecycleProgress } from '@/components/shared/StudentLifecycle'
 import { GreetingBanner } from '@/components/shared/GreetingBanner'
+import { ChristmasBackdrop } from '@/components/dashboard/ChristmasTheme'
 import { ChhathWrap } from '@/components/dashboard/ChhathTheme'
 import { isChhath } from '@/components/dashboard/festival'
 
@@ -163,6 +164,12 @@ export default function AssociateClient() {
   }
 
   const unread = notifications.filter(n => !n.is_read).length
+  const istDate = new Date(Date.now() + 5.5 * 60 * 60 * 1000)
+
+const isChristmasPeriod =
+  istDate.getUTCMonth() === 11 &&
+  istDate.getUTCDate() >= 18 &&
+  istDate.getUTCDate() <= 26
 
   // Board-wise breakdown (NIOS / BBOSE / …)
   const boardBreakdown = Object.entries(
@@ -184,8 +191,9 @@ export default function AssociateClient() {
 
   return (
     <ChhathWrap on={isChhath()} name={associate?.name} className="-mx-4 -mt-1 px-4 md:-mx-6 md:-mt-6 md:px-6" heroClassName="-mx-4 md:-mx-6">
-    <div className="space-y-5 max-w-5xl">
-      <GreetingBanner audience="associate" />
+<div className={`space-y-5 max-w-5xl relative isolate christmas-dashboard ${isChristmasPeriod ? 'pt-[56.25vw] md:pt-28 pb-6 min-h-[calc(100vh-7rem)]' : ''}`}>
+ {isChristmasPeriod && <ChristmasBackdrop name={associate.name} />} 
+  {!isChristmasPeriod && <GreetingBanner audience="associate" />}
 
       {/* Welcome Banner */}
       <div className="relative bg-gradient-to-br from-gray-900 via-blue-950 to-indigo-900 rounded-2xl p-6 text-white overflow-hidden">

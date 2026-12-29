@@ -11,7 +11,7 @@ import { Card } from '@/components/ui/card'
 import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner'
 import Image from 'next/image'
-import { Briefcase, GraduationCap, ArrowLeft, ArrowRight } from 'lucide-react'
+import { Briefcase, GraduationCap, ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { isBbRole } from '@/lib/bb/constants'
 
 const loginSchema = z.object({
@@ -75,6 +75,7 @@ const BRANDS = {
 export default function LoginPage() {
   const [brand, setBrand] = useState<Brand | null>(null)
   const [loading, setLoading] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
   const supabase = createClient()
 
   // The website sends each business's staff here with ?brand= already set
@@ -323,14 +324,29 @@ export default function LoginPage() {
                     Forgot password?
                   </a>
                 </div>
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="••••••••"
-                  className={`rounded-xl h-11 border-gray-300 transition-shadow ${b.ring}`}
-                  {...register('password')}
-                  autoComplete="current-password"
-                />
+               <div className="relative">
+  <Input
+    id="password"
+    type={showPassword ? 'text' : 'password'}
+    placeholder="••••••••"
+    className={`rounded-xl h-11 pr-11 border-gray-300 transition-shadow ${b.ring}`}
+    {...register('password')}
+    autoComplete="current-password"
+  />
+
+  <button
+    type="button"
+    onClick={() => setShowPassword(prev => !prev)}
+    aria-label={showPassword ? 'Hide password' : 'Show password'}
+    className="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-800"
+  >
+    {showPassword ? (
+      <EyeOff className="w-5 h-5" />
+    ) : (
+      <Eye className="w-5 h-5" />
+    )}
+  </button>
+</div>
                 {errors.password && <p className="text-xs text-red-500 mt-1">{errors.password.message}</p>}
               </div>
 

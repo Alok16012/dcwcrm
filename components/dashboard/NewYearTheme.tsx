@@ -233,35 +233,50 @@ export function NewYearBackdrop({
         }
 
         @media (max-width: 767px) {
-          .newyear-heading {
-            top: 14px;
-          }
+  /* Keep the New Year artwork limited to the top banner */
+  .newyear-dashboard {
+    background: #f8fafc;
+  }
 
-          .newyear-heading h1 {
-            font-size: 26px;
-          }
+  .newyear-backdrop {
+    bottom: auto;
+    height: 56.25vw;
+  }
 
-          .newyear-heading p {
-            font-size: 12px;
-            margin-top: 5px;
-          }
+  .newyear-art {
+    background-size: cover;
+    background-position: center top;
+  }
 
-          .newyear-wish-button {
-            right: 16px;
-            bottom: 90px;
-            width: 52px;
-            height: 52px;
-          }
+  .newyear-heading {
+    top: 14px;
+  }
 
-          .newyear-wish-card {
-            padding: 22px 18px;
-          }
+  .newyear-heading h1 {
+    font-size: 26px;
+  }
 
-          .newyear-wish-art {
-            margin: -22px -18px 18px;
-            height: 160px;
-          }
-        }
+  .newyear-heading p {
+    font-size: 12px;
+    margin-top: 5px;
+  }
+
+  .newyear-wish-button {
+    right: 16px;
+    bottom: 90px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .newyear-wish-card {
+    padding: 22px 18px;
+  }
+
+  .newyear-wish-art {
+    margin: -22px -18px 18px;
+    height: 160px;
+  }
+}
 
         @media (prefers-reduced-motion: reduce) {
           .newyear-wish-button {

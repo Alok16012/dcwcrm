@@ -262,10 +262,10 @@ const isChristmasPeriod =
 
       {/* Header — the phone gets MobileHome above instead */}
 <div className="hidden md:block">
-  <h1 className={`text-xl font-bold ${isChristmasPeriod ? 'text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]' : 'text-gray-900'}`}>
+  <h1 className={`text-xl font-bold ${isChristmasPeriod || !!newYearGreeting ? 'text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]' : 'text-gray-900'}`}>
     Dashboard
   </h1>
-  <p className={`text-xs mt-0.5 ${isChristmasPeriod ? 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]' : 'text-gray-400'}`}>
+  <p className={`text-xs mt-0.5 ${isChristmasPeriod || !!newYearGreeting ? 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]' : 'text-gray-400'}`}>
     {format(new Date(), 'EEEE, dd MMMM yyyy')}
   </p>
 </div>

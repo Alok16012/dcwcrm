@@ -106,6 +106,12 @@ export function NewYearBackdrop({
         .newyear-backdrop {
           z-index: 0;
         }
+        @media (min-width: 768px) {
+  .newyear-backdrop {
+    left: -20px;
+    right: -20px;
+  }
+}
 
         .newyear-dashboard > :not(.newyear-backdrop):not(.newyear-wish-button):not(.newyear-wish-overlay) {
           position: relative;

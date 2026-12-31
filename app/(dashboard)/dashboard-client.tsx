@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import { GreetingBanner } from '@/components/shared/GreetingBanner'
 import { ChristmasBackdrop } from '@/components/dashboard/ChristmasTheme'
+import { NewYearBackdrop } from '@/components/dashboard/NewYearTheme'
 interface FollowupLead {
   id: string
   full_name: string
@@ -60,7 +61,13 @@ interface UpcomingAppt {
   lead: { id: string; full_name: string; phone: string } | null
   host: { id: string; full_name: string } | null
 }
-
+interface NewYearGreeting {
+  id: string
+  title: string
+  message: string | null
+  image_url: string
+  effect: string
+}
 interface DashboardClientProps {
   totalLeads: number
   newToday: number
@@ -156,7 +163,15 @@ export default function DashboardClient({
 }: DashboardClientProps) {
   const [activeTab, setActiveTab] = useState<Tab>('overview')
   const [myTasks, setMyTasks] = useState<any[]>([])
+const [newYearGreeting, setNewYearGreeting] =
+  useState<NewYearGreeting | null>(null)
 
+const [newYearGreetingLoaded, setNewYearGreetingLoaded] =
+  useState(false)
+
+const todayIST = new Date(
+  Date.now() + 5.5 * 60 * 60 * 1000
+).toISOString().slice(0, 10)
   useEffect(() => {
     const supabase = createClient()
     supabase.auth.getUser().then(({ data: { user } }) => {
@@ -167,7 +182,38 @@ export default function DashboardClient({
         .then(({ data }: any) => setMyTasks(data ?? []))
     })
   }, [])
+useEffect(() => {
+  let cancelled = false
 
+  async function loadNewYearGreeting() {
+    try {
+      const { data, error } = await (createClient() as any)
+        .from('greeting_banners')
+        .select('id, title, message, image_url, effect')
+        .eq('is_active', true)
+        .contains('audiences', ['staff'])
+        .lte('starts_on', todayIST)
+        .gte('ends_on', todayIST)
+        .ilike('title', '%New Year%')
+        .order('starts_on', { ascending: false })
+        .limit(1)
+
+      if (!cancelled && !error) {
+        setNewYearGreeting(data?.[0] ?? null)
+      }
+    } catch {
+      if (!cancelled) setNewYearGreeting(null)
+    } finally {
+      if (!cancelled) setNewYearGreetingLoaded(true)
+    }
+  }
+
+  void loadNewYearGreeting()
+
+  return () => {
+    cancelled = true
+  }
+}, [todayIST])
   const totalInterested = interestedStats.reduce((s, r) => s + r.interested_total, 0)
   const monthInterested = interestedStats.reduce((s, r) => s + r.interested_month, 0)
   const istDate = new Date(Date.now() + 5.5 * 60 * 60 * 1000)
@@ -184,8 +230,16 @@ const isChristmasPeriod =
     // wash reaches the bottom and the diya has empty space to sit in.
     // During Chhath the wrapper undoes the layout's padding so the festival
     // scene runs edge to edge, then pads the cards back in.
-<div className={`space-y-4 relative isolate christmas-dashboard ${festive ? '-mx-4 -mt-1 px-4 pb-6 md:-mx-6 md:-mt-6 md:px-6 md:pt-28 md:pb-40 md:min-h-[calc(100vh-7rem)]' : ''} ${isChristmasPeriod ? 'pt-[56.25vw] md:pt-28 pb-6 min-h-[calc(100vh-7rem)]' : ''}`}>
-   {isChristmasPeriod && <ChristmasBackdrop name={userName} />}
+<div className={`space-y-4 relative isolate christmas-dashboard ${festive ? '-mx-4 -mt-1 px-4 pb-6 md:-mx-6 md:-mt-6 md:px-6 md:pt-28 md:pb-40 md:min-h-[calc(100vh-7rem)]' : ''} ${isChristmasPeriod ? 'pt-[56.25vw] md:pt-28 pb-6 min-h-[calc(100vh-7rem)]' : ''} ${newYearGreeting ? 'newyear-dashboard pt-[56.25vw] md:pt-28 pb-6 min-h-[calc(100vh-7rem)]' : ''}`}>
+    {isChristmasPeriod && <ChristmasBackdrop name={userName} />}
+  {newYearGreetingLoaded && newYearGreeting && (
+  <NewYearBackdrop
+    name={userName}
+    imageUrl={newYearGreeting.image_url}
+    effect={newYearGreeting.effect}
+    message={newYearGreeting.message}
+  />
+)}
       {festive && (
         <>
           <ChhathStyles />
@@ -198,8 +252,8 @@ const isChristmasPeriod =
           <ChhathCelebration name={userName} />
         </>
       )}
-      {!isChristmasPeriod && <GreetingBanner audience="staff" />}
-      <MobileHome
+{!isChristmasPeriod && !newYearGreeting && <GreetingBanner audience="staff" />}
+  <MobileHome
         name={userName} role={role} moduleRights={moduleRights} isLead={isLead}
         newToday={newToday} followupsToday={followupsToday.length} todayAppointments={todayAppointments}
         convertedThisMonth={convertedThisMonth} todaysCollection={todaysCollection}
